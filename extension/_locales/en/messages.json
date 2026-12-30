@@ -1,0 +1,220 @@
+{
+ "description": {
+  "message": "Lets Claude Code, Codex and other AI agents work in your own browser, each in its own colour."
+ },
+ "open": {
+  "message": "Open mlabesss Browser Use"
+ },
+ "lead": {
+  "message": "Every AI has its own colour and tab group."
+ },
+ "ready": {
+  "message": "Ready"
+ },
+ "notConnected": {
+  "message": "Not connected: open Claude Code or Codex"
+ },
+ "notPaired": {
+  "message": "Not set up yet: run setup.mjs, then reload the extension"
+ },
+ "emptyTitle": {
+  "message": "No AI is working in the browser"
+ },
+ "emptyText": {
+  "message": "Tell your AI what should happen in the browser. You will see here who is working and what is going on."
+ },
+ "working": {
+  "message": "working"
+ },
+ "waiting": {
+  "message": "waiting"
+ },
+ "done": {
+  "message": "done"
+ },
+ "nothingYet": {
+  "message": "Nothing yet"
+ },
+ "closeHint": {
+  "message": "Close: its tabs and groups are gone then"
+ },
+ "closeLabel": {
+  "message": "Close $X$",
+  "placeholders": {
+   "x": {
+    "content": "$1"
+   }
+  }
+ },
+ "closeAsk": {
+  "message": "Close $X$? The tabs of this AI will be closed.",
+  "placeholders": {
+   "x": {
+    "content": "$1"
+   }
+  }
+ },
+ "showTabs": {
+  "message": "Show tabs"
+ },
+ "letHelp": {
+  "message": "Let other AIs help"
+ },
+ "helpOn": {
+  "message": "$X$ may help in these tabs",
+  "placeholders": {
+   "x": {
+    "content": "$1"
+   }
+  }
+ },
+ "helpOff": {
+  "message": "Take the permission back"
+ },
+ "notes": {
+  "message": "Messages between the AIs"
+ },
+ "settings": {
+  "message": "Settings"
+ },
+ "visual": {
+  "message": "Show the AI's pointer and glow"
+ },
+ "reconnect": {
+  "message": "Reconnect"
+ },
+ "record": {
+  "message": "Start / stop recording"
+ },
+ "more": {
+  "message": "More"
+ },
+ "justNow": {
+  "message": "just now"
+ },
+ "agoS": {
+  "message": "$X$ s ago",
+  "placeholders": {
+   "x": {
+    "content": "$1"
+   }
+  }
+ },
+ "agoMin": {
+  "message": "$X$ min ago",
+  "placeholders": {
+   "x": {
+    "content": "$1"
+   }
+  }
+ },
+ "agoH": {
+  "message": "$X$ h ago",
+  "placeholders": {
+   "x": {
+    "content": "$1"
+   }
+  }
+ },
+ "you": {
+  "message": "You"
+ },
+ "mayHelp": {
+  "message": "may now help $X$.",
+  "placeholders": {
+   "x": {
+    "content": "$1"
+   }
+  }
+ },
+ "helpsNoMore": {
+  "message": "no longer helps $X$.",
+  "placeholders": {
+   "x": {
+    "content": "$1"
+   }
+  }
+ },
+ "looks": {
+  "message": "Looks at the page"
+ },
+ "clicks": {
+  "message": "Clicks"
+ },
+ "types": {
+  "message": "Types"
+ },
+ "presses": {
+  "message": "Presses a key"
+ },
+ "scrolls": {
+  "message": "Scrolls"
+ },
+ "points": {
+  "message": "Points at something"
+ },
+ "looksCloser": {
+  "message": "Takes a closer look"
+ },
+ "waits": {
+  "message": "Waits"
+ },
+ "drags": {
+  "message": "Drags something"
+ },
+ "works": {
+  "message": "Works on the page"
+ },
+ "opensSite": {
+  "message": "Opens $X$",
+  "placeholders": {
+   "x": {
+    "content": "$1"
+   }
+  }
+ },
+ "opensPage": {
+  "message": "Opens a page"
+ },
+ "newTopic": {
+  "message": "New topic: $X$",
+  "placeholders": {
+   "x": {
+    "content": "$1"
+   }
+  }
+ },
+ "opensTab": {
+  "message": "Opens a tab"
+ },
+ "closesTab": {
+  "message": "Closes a tab"
+ },
+ "reads": {
+  "message": "Reads the page"
+ },
+ "searches": {
+  "message": "Searches the page"
+ },
+ "fills": {
+  "message": "Fills in a field"
+ },
+ "script": {
+  "message": "Runs a script"
+ },
+ "uploadsFile": {
+  "message": "Uploads a file"
+ },
+ "uploadsImage": {
+  "message": "Uploads a picture"
+ },
+ "console": {
+  "message": "Checks the console"
+ },
+ "network": {
+  "message": "Checks the network"
+ },
+ "writes": {
+  "message": "Writes to another AI"
+ }
+}

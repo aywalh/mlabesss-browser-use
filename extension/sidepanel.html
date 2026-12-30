@@ -1,0 +1,50 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>mlabesss Browser Use</title>
+<style>
+@font-face{font-family:Inter;src:url(fonts/InterVariable.woff2) format("woff2");font-weight:100 900;font-display:block}
+:root{color-scheme:dark;--bg:#0A0A0B;--panel:#131314;--card:#181819;--card-h:#1E1E1F;--pop:#202021;--text:#F5F5F5;--text-2:#8E8E91;--text-3:#636366;--icon:#6E6E72;
+--b1:#ffffff14;--b2:#ffffff1f;--b3:#ffffff29;--sec:#ffffff14;--sec-h:#ffffff1c;--section:#ffffff09;--hl:inset 0 1px 0 #ffffff0a;
+--acc:#F290A6;--acc-fill:#C73A5C;--acc-soft:color-mix(in oklab,#F290A6 14%,transparent);--red:#E9504D;--green:#3BB974;
+--ease:cubic-bezier(.23,1,.32,1);font:450 13px/1.45 Inter,ui-sans-serif,system-ui,"Segoe UI",sans-serif;letter-spacing:-.01em;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}html,body{height:100%}body{margin:0;display:flex;flex-direction:column;background:var(--bg);color:var(--text)}
+button,input,textarea{font:inherit;color:inherit;letter-spacing:inherit}button{cursor:pointer;border:0;background:none;transition:background .15s,color .15s,transform .15s}button:active:not(:disabled){transform:scale(.97)}button:disabled{cursor:default;opacity:.4}
+:focus-visible{outline:none;box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px var(--acc)!important}
+::-webkit-scrollbar{width:8px}::-webkit-scrollbar-thumb{background:#ffffff1a;border-radius:8px;border:2px solid var(--bg)}::-webkit-scrollbar-track{background:none}
+header{display:flex;align-items:center;gap:10px;padding:14px 14px 12px}
+.mark{width:26px;height:26px;flex:none}
+.title{flex:1;min-width:0}.title b{display:block;font-size:14px;font-weight:560;letter-spacing:-.02em}
+.status{display:flex;align-items:center;gap:6px;color:var(--text-3);font-size:12px}.dot{width:6px;height:6px;border-radius:50%;background:var(--text-3);flex:none}.status[data-ok=true] .dot{background:var(--green);box-shadow:0 0 0 3px color-mix(in oklab,var(--green) 20%,transparent)}
+.icon{width:28px;height:28px;border-radius:7px;display:grid;place-items:center;color:var(--icon)}.icon:hover:not(:disabled){background:var(--section);color:var(--text)}
+main{flex:1;min-height:0;display:flex;flex-direction:column}
+@keyframes blink{0%,80%,100%{opacity:.2}40%{opacity:1}}
+#sessions{flex:1;overflow-y:auto;padding:12px 14px}
+.lead{color:var(--text-2);font-size:12.5px;margin:2px 2px 14px}
+.card{padding:12px;border:1px solid var(--b1);border-radius:11px;background:var(--card);box-shadow:var(--hl);margin-bottom:8px}
+.head{display:flex;align-items:center;gap:9px}.head b{flex:1;min-width:0;font-weight:560;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sw{width:9px;height:9px;border-radius:50%;flex:none;box-shadow:0 0 0 3px #ffffff0a}
+.live{height:20px;padding:0 7px;border-radius:10px;border:1px solid var(--b1);font-size:11px;line-height:18px;color:var(--text-3)}.live.on{color:var(--green);border-color:color-mix(in oklab,var(--green) 35%,transparent)}
+.x{width:24px;height:24px;border-radius:7px;color:var(--icon);font-size:16px;line-height:1}.x:hover{background:color-mix(in oklab,var(--red) 14%,transparent);color:var(--red)}
+.topics{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}.topic{height:22px;padding:0 9px;border:1px solid;border-radius:11px;font-size:12px;line-height:20px;color:var(--text-2)}
+.label{color:var(--text-3);font-size:11.5px;font-weight:500;margin:12px 0 6px}
+.pick{display:flex;flex-wrap:wrap;gap:5px}.pick button{display:flex;align-items:center;gap:6px;height:24px;padding:0 9px 0 8px;border-radius:7px;background:var(--section);font-size:12px;color:var(--text-2)}.pick button:hover{background:var(--sec)}
+.pick button[aria-pressed=true]{color:var(--text);background:var(--acc-soft);box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--acc) 35%,transparent)}
+.feed{background:var(--panel)}.feed p{margin:0 0 6px;font-size:12px;color:var(--text-2)}.feed b{color:var(--text);font-weight:560}
+details{border-top:1px solid var(--b1);padding:10px 14px;background:var(--panel)}summary{cursor:pointer;color:var(--text-2);font-size:12px;font-weight:500;list-style:none;display:flex;align-items:center;gap:6px}summary::before{content:"";width:5px;height:5px;border-right:1.5px solid;border-bottom:1.5px solid;transform:rotate(-45deg);transition:transform .2s var(--ease)}details[open] summary::before{transform:rotate(45deg)}
+details label{display:flex;gap:8px;align-items:center;margin:9px 0;font-size:12.5px;color:var(--text-2)}details input[type=checkbox]{accent-color:var(--acc-fill)}
+.links{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}.links button{height:28px;padding:0 10px;border-radius:7px;background:var(--sec);font-size:12.5px;font-weight:500}.links button:hover{background:var(--sec-h)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.act{display:flex;align-items:center;gap:7px;margin-top:8px;font-size:12.5px;color:var(--text-2)}.act .ago{color:var(--text-3)}.act::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--text-3);flex:none}.card.working .act::before{background:var(--acc);box-shadow:0 0 0 3px var(--acc-soft);animation:blink 1.4s infinite}
+.row{display:flex;gap:6px;margin-top:10px}.row button{height:26px;padding:0 10px;border-radius:7px;background:var(--sec);font-size:12px;font-weight:500}.row button:hover{background:var(--sec-h)}
+.card details{border:0;padding:0;background:none;margin-top:10px}.card summary{font-size:11.5px;color:var(--text-3)}
+.card.done{opacity:.72}
+.start{margin:40px 8px;text-align:center;color:var(--text-2);font-size:12.5px}.start b{display:block;color:var(--text);font-size:15px;font-weight:560;letter-spacing:-.02em;margin:12px 0 6px}.start img{width:40px;height:40px;opacity:.9}
+</style></head><body>
+<header>
+  <img class="mark" src="icons/logo.svg" alt="" width="26" height="26">
+  <div class="title"><b>mlabesss Browser Use</b><div class="status" id="status" role="status"><span class="dot"></span><span id="statusText"></span></div></div>
+</header>
+<main><div id="sessions" aria-live="polite"></div></main>
+<details><summary data-t="settings"></summary>
+  <label><input id="visual" type="checkbox"> <span data-t="visual"></span></label>
+  <div class="links"><button id="reconnect" data-t="reconnect"></button><button id="record" data-t="record"></button><button id="options" data-t="more"></button></div>
+</details>
+<script type="module" src="sidepanel.js"></script></body></html>

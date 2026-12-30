@@ -1,0 +1,20 @@
+{
+  "name": "mlabesss-browser-use",
+  "version": "1.0.0",
+  "private": true,
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "description": "The local side of mlabesss Browser Use: MCP server and bridge to the browser extension",
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.mjs ../test/*.test.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.1",
+    "ws": "^8.18.0",
+    "zod": "^3.23.8",
+    "zod-to-json-schema": "^3.24.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

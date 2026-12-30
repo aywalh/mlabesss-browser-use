@@ -1,0 +1,9 @@
+node_modules/
+# made by setup.mjs, holds the key of this PC
+host/bridge-local.json
+extension/bridge-config.js
+*.pem
+*.crx
+*.log
+*.bak*
+.DS_Store

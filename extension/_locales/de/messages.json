@@ -1,0 +1,220 @@
+{
+ "description": {
+  "message": "Claude Code, Codex und andere KIs arbeiten in deinem eigenen Browser, jede in ihrer Farbe."
+ },
+ "open": {
+  "message": "mlabesss Browser Use öffnen"
+ },
+ "lead": {
+  "message": "Jede KI hat ihre eigene Farbe und Tab-Gruppe."
+ },
+ "ready": {
+  "message": "Bereit"
+ },
+ "notConnected": {
+  "message": "Nicht verbunden: Claude Code oder Codex öffnen"
+ },
+ "notPaired": {
+  "message": "Noch nicht eingerichtet: setup.mjs ausführen, dann die Erweiterung neu laden"
+ },
+ "emptyTitle": {
+  "message": "Gerade arbeitet keine KI im Browser"
+ },
+ "emptyText": {
+  "message": "Sag deiner KI einfach, was im Browser passieren soll. Hier siehst du dann, wer arbeitet und was gerade passiert."
+ },
+ "working": {
+  "message": "arbeitet"
+ },
+ "waiting": {
+  "message": "wartet"
+ },
+ "done": {
+  "message": "fertig"
+ },
+ "nothingYet": {
+  "message": "Noch nichts gemacht"
+ },
+ "closeHint": {
+  "message": "Schließen: Tabs und Gruppen sind dann weg"
+ },
+ "closeLabel": {
+  "message": "$X$ schließen",
+  "placeholders": {
+   "x": {
+    "content": "$1"
+   }
+  }
+ },
+ "closeAsk": {
+  "message": "$X$ schließen? Die Tabs dieser KI werden geschlossen.",
+  "placeholders": {
+   "x": {
+    "content": "$1"
+   }
+  }
+ },
+ "showTabs": {
+  "message": "Tabs zeigen"
+ },
+ "letHelp": {
+  "message": "Andere KIs mithelfen lassen"
+ },
+ "helpOn": {
+  "message": "$X$ darf in diesen Tabs mithelfen",
+  "placeholders": {
+   "x": {
+    "content": "$1"
+   }
+  }
+ },
+ "helpOff": {
+  "message": "Erlaubnis zurücknehmen"
+ },
+ "notes": {
+  "message": "Nachrichten zwischen den KIs"
+ },
+ "settings": {
+  "message": "Einstellungen"
+ },
+ "visual": {
+  "message": "KI-Maus und Leuchtrand zeigen"
+ },
+ "reconnect": {
+  "message": "Neu verbinden"
+ },
+ "record": {
+  "message": "Aufnahme starten / stoppen"
+ },
+ "more": {
+  "message": "Mehr"
+ },
+ "justNow": {
+  "message": "gerade eben"
+ },
+ "agoS": {
+  "message": "vor $X$ s",
+  "placeholders": {
+   "x": {
+    "content": "$1"
+   }
+  }
+ },
+ "agoMin": {
+  "message": "vor $X$ min",
+  "placeholders": {
+   "x": {
+    "content": "$1"
+   }
+  }
+ },
+ "agoH": {
+  "message": "vor $X$ h",
+  "placeholders": {
+   "x": {
+    "content": "$1"
+   }
+  }
+ },
+ "you": {
+  "message": "Du"
+ },
+ "mayHelp": {
+  "message": "darf jetzt bei $X$ mithelfen.",
+  "placeholders": {
+   "x": {
+    "content": "$1"
+   }
+  }
+ },
+ "helpsNoMore": {
+  "message": "hilft nicht mehr bei $X$.",
+  "placeholders": {
+   "x": {
+    "content": "$1"
+   }
+  }
+ },
+ "looks": {
+  "message": "Schaut die Seite an"
+ },
+ "clicks": {
+  "message": "Klickt"
+ },
+ "types": {
+  "message": "Tippt"
+ },
+ "presses": {
+  "message": "Drückt eine Taste"
+ },
+ "scrolls": {
+  "message": "Scrollt"
+ },
+ "points": {
+  "message": "Zeigt auf etwas"
+ },
+ "looksCloser": {
+  "message": "Schaut genauer hin"
+ },
+ "waits": {
+  "message": "Wartet"
+ },
+ "drags": {
+  "message": "Zieht etwas"
+ },
+ "works": {
+  "message": "Arbeitet auf der Seite"
+ },
+ "opensSite": {
+  "message": "Öffnet $X$",
+  "placeholders": {
+   "x": {
+    "content": "$1"
+   }
+  }
+ },
+ "opensPage": {
+  "message": "Öffnet eine Seite"
+ },
+ "newTopic": {
+  "message": "Neues Thema: $X$",
+  "placeholders": {
+   "x": {
+    "content": "$1"
+   }
+  }
+ },
+ "opensTab": {
+  "message": "Öffnet einen Tab"
+ },
+ "closesTab": {
+  "message": "Schließt einen Tab"
+ },
+ "reads": {
+  "message": "Liest die Seite"
+ },
+ "searches": {
+  "message": "Sucht auf der Seite"
+ },
+ "fills": {
+  "message": "Füllt ein Feld aus"
+ },
+ "script": {
+  "message": "Führt ein Skript aus"
+ },
+ "uploadsFile": {
+  "message": "Lädt eine Datei hoch"
+ },
+ "uploadsImage": {
+  "message": "Lädt ein Bild hoch"
+ },
+ "console": {
+  "message": "Prüft die Konsole"
+ },
+ "network": {
+  "message": "Prüft das Netzwerk"
+ },
+ "writes": {
+  "message": "Schreibt einer anderen KI"
+ }
+}

@@ -1,0 +1,45 @@
+{
+  "manifest_version": 3,
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAtVeMVbq09vSDfRf9ndZj1q6qc9aXQ6Mu594d6Ok1q4Semzs0aRcRRaLkC0skauJWbZrI5yMe+GPZx+DFzm3jF1dLa5YP5y48HfU8o9KB/eWtagKsFI1U4FsRdvcrtjuXj5WQ5RrLsZKoipQKUUVgIskenqnMtf5pdP03t/oRgOFORcqwO19Ipu1DYU0SlGcogkx7U3ElzNhX2WzgabaTRVSlU1zl5Yy8MxLWl7qWLO0X+cC+YSz7X4W7xV01F2WSL47LSVzOw7F0Cf4fxEPgI5Un0dsTdwGphiVM/Wvp2J0Xb07b6yR0vqw3WB4syQHuPdbq98ttFbQ8LIe4lY6gbwIDAQAB",
+  "name": "mlabesss Browser Use",
+  "version": "1.0.0",
+  "description": "__MSG_description__",
+  "minimum_chrome_version": "116",
+  "permissions": [
+    "tabs",
+    "debugger",
+    "activeTab",
+    "scripting",
+    "tabGroups",
+    "storage",
+    "alarms",
+    "offscreen",
+    "clipboardWrite",
+    "sidePanel"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "__MSG_open__",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    }
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "options_page": "recorder/options.html",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "default_locale": "en"
+}
