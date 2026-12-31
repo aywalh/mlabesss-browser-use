@@ -63,3 +63,18 @@ const stored = await chrome.storage.session.get('ai_sessions');
 team = stored.ai_sessions ?? team;
 renderStatus(); render();
 setInterval(render, 10000); // keeps "20 s ago" current
+
+// A newer version, or the note after an update.
+function updateCard(text, button, onclick) {
+  $('update').replaceChildren(el('div', { className: 'card' }, el('b', { textContent: text }), el('div', { className: 'row' }, el('button', { type: 'button', textContent: button, onclick }))));
+}
+const { update_done } = await chrome.storage.local.get('update_done');
+if (update_done) updateCard(t('updateDone', chrome.runtime.getManifest().version), t('gotIt'), () => { chrome.storage.local.remove('update_done'); $('update').replaceChildren(); });
+else {
+  const version = await call('panel_update_check');
+  if (version) updateCard(t('updateNew', version), t('updateNow'), async e => {
+    e.target.disabled = true; e.target.textContent = t('updating');
+    const r = await call('panel_update').catch(error => ({ error: error.message }));
+    if (!r?.ok) updateCard(t('updateFailed', r?.error ?? ''), 'GitHub', () => chrome.tabs.create({ url: 'https://github.com/aywalh/mlabesss-browser-use/releases/latest' }));
+  });
+}

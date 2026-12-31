@@ -1,9 +1,16 @@
 import http from 'node:http';
-import { spawn } from 'node:child_process';
+import { execFile, spawn } from 'node:child_process';
 import { timingSafeEqual } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { WebSocketServer, WebSocket } from 'ws';
+
+function update() {
+  return new Promise((resolve, reject) => {
+    execFile(process.execPath, [fileURLToPath(new URL('../setup.mjs', import.meta.url)), '--update'], { windowsHide: true, timeout: 110000 },
+      (error, stdout, stderr) => (error ? reject(new Error(stderr.trim() || error.message)) : resolve(stdout.trim())));
+  });
+}
 
 // Loopback only, exact extension origin, token authentication before spawning
 // the native protocol adapter. No HTTP API, no cookies, no query-string secrets.
@@ -66,6 +73,10 @@ export async function startBroker(config) {
             if (ws.readyState === WebSocket.OPEN) ws.send(frame);
           }
         });
+        return;
+      }
+      if (msg.type === 'update') {
+        (config.update ?? update)().then(result => send({ id: msg.id, ok: true, result }), error => send({ id: msg.id, ok: false, error: error.message }));
         return;
       }
       if (!native || native.stdin.destroyed) return;

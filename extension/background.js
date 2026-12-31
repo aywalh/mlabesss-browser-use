@@ -4,6 +4,7 @@
 import * as humanize from "./humanize/index.js";
 import * as audit from "./audit/index.js";
 import { connectBridge, bridgeStatus, reconnectBridge } from "./bridge-port.js";
+import { checkUpdate } from "./update.js";
 import { createVisualFeedback } from "./visual-feedback.js";
 import { createSessions } from "./sessions.js";
 
@@ -181,6 +182,7 @@ function connectNativeHost() {
         handleToolRequest(msg.id, msg.tool, msg.args || {});
       } else if (msg.type === 'client_info') {
         void sessionsReady.then(() => sessions.attach(String(msg.clientId), msg.key, msg.name));
+        void checkUpdate();
       } else if (msg.type === 'bridge_client_disconnected') {
         void visualFeedback.releaseOwner(String(msg.clientId));
         void sessionsReady.then(() => sessions.detach(String(msg.clientId)));
@@ -286,7 +288,7 @@ function sendError(id, error) {
 const pendingNative = new Map(); // request id -> { resolve, reject }
 let nativeReqSeq = 0;
 
-function nativeRequest(msg) {
+function nativeRequest(msg, limit = CDP_TIMEOUT_MS) {
   return new Promise((resolve, reject) => {
     if (!nativePort) { reject(new Error("Native host not connected")); return; }
     const id = `nr_${Date.now()}_${nativeReqSeq++}`;
@@ -295,7 +297,7 @@ function nativeRequest(msg) {
     setTimeout(() => {
       const p = pendingNative.get(id);
       if (p) { pendingNative.delete(id); p.reject(new Error("Native request timed out")); }
-    }, CDP_TIMEOUT_MS);
+    }, limit);
   });
 }
 
@@ -390,11 +392,17 @@ async function userTabs() {
 // Reachable by any two consumers hitting a cold tab at the same time.
 // Concurrent callers share one in-flight attach.
 const attachingTabs = new Map();
+// Browsers and tab sleepers unload tabs in the background. That would end the
+// AI's page and even change the tab's id, so its tabs carry Chrome's own "do
+// not unload" mark. The user's tabs get it only while an AI is at work there.
+const keepLoaded = (tabId, on) => chrome.tabs.update(tabId, { autoDiscardable: !on }).catch(() => {});
+
 async function ensureAttached(tabId) {
   scheduleIdleDetach();
   if (attachedTabs.has(tabId)) return;
   if (attachingTabs.has(tabId)) return attachingTabs.get(tabId);
   const attach = (async () => {
+    await keepLoaded(tabId, true);
     await chrome.debugger.attach({ tabId }, "1.3");
     attachedTabs.set(tabId, { enabledDomains: new Set() });
   // No device-metrics emulation here. Screenshots get CSS-pixel framing from an
@@ -482,6 +490,7 @@ function scheduleIdleDetach() {
       attachedTabs.delete(id);
       fellAsleep(id);
       chrome.debugger.detach({ tabId: id }).catch(() => {});
+      chrome.tabs.get(id).then((t) => sessions.ownerOfGroup(t.groupId) || keepLoaded(id, false)).catch(() => {});
     }
   }, IDLE_DETACH_MS);
 }
@@ -491,13 +500,14 @@ function scheduleIdleDetach() {
 // screencast makes the browser draw it at full speed without selecting it. It
 // stays on a moment longer, because the next step usually follows.
 const AWAKE_MS = 2000;
+const SCREENCAST = { format: "jpeg", quality: 1, maxWidth: 16, maxHeight: 16, everyNthFrame: 1000 };
 const awake = new Map(); // tabId -> { users, started, timer }
 async function keepAwake(tabId, run) {
   const a = awake.get(tabId) ?? { users: 0 };
   awake.set(tabId, a);
   a.users++;
   clearTimeout(a.timer);
-  a.started ??= cdp(tabId, "Page.startScreencast", { format: "jpeg", quality: 1, maxWidth: 16, maxHeight: 16, everyNthFrame: 1000 }).catch(() => {});
+  a.started ??= cdp(tabId, "Page.startScreencast", SCREENCAST).catch(() => {});
   await a.started;
   try {
     return await run();
@@ -516,14 +526,19 @@ function fellAsleep(tabId) {
   if (a) a.started = null;
 }
 
-async function cdp(tabId, method, params = {}) {
+async function wakeAgain(tabId) {
+  await chrome.debugger.sendCommand({ tabId }, "Page.stopScreencast").catch(() => {});
+  await chrome.debugger.sendCommand({ tabId }, "Page.startScreencast", SCREENCAST).catch(() => {});
+}
+
+async function cdp(tabId, method, params = {}, limit = CDP_TIMEOUT_MS) {
   await ensureAttached(tabId);
   if(method === 'Input.dispatchMouseEvent') visualFeedback.pointer(tabId,params);
   const t0 = Date.now();
   try {
     const out = await withTimeout(
       chrome.debugger.sendCommand({ tabId }, method, params),
-      CDP_TIMEOUT_MS,
+      limit,
       `CDP ${method}`
     );
     dbg("cdp", `${method}${cdpDetail(method, params)}`, { tab: tabId, ms: Date.now() - t0 });
@@ -794,6 +809,16 @@ function revealOverlay(tabId) {
   void overlayVisible(tabId, true);
 }
 
+// A tab in the background sometimes draws no frame at all, and the capture waits
+// for one. Waking it again gets it going; waiting longer does not.
+async function capture(tabId, params) {
+  for (const limit of [2000, 3000]) {
+    try { return await cdp(tabId, "Page.captureScreenshot", params, limit); }
+    catch (e) { if (!/timed out/.test(e.message)) throw e; await wakeAgain(tabId); }
+  }
+  return cdp(tabId, "Page.captureScreenshot", params);
+}
+
 // region [x0, y0, x1, y1] in viewport pixels: capture only that part, enlarged.
 // scale: a smaller image, which costs the model fewer tokens.
 function takeScreenshot(tabId, options) {
@@ -840,7 +865,7 @@ async function captureTab(tabId, { region, scale = 1 } = {}) {
   const shot = async (quality) => {
     const params = { format: "jpeg", quality, optimizeForSpeed: true, captureBeyondViewport: false };
     if (clip) params.clip = clip;
-    return (await cdp(tabId, "Page.captureScreenshot", params)).data;
+    return (await capture(tabId, params)).data;
   };
 
   // The AI's own glow and cursor stay out of its screenshots.
@@ -1352,6 +1377,7 @@ function scaleNote(scale) {
 // A new tab first loads its empty page. A navigation that comes before that is
 // done gets lost, or is reported as finished when only the empty page is.
 async function tabReady(tabId) {
+  await keepLoaded(tabId, true);
   for (const end = Date.now() + 2000; Date.now() < end; await new Promise((r) => setTimeout(r, 20))) {
     const tab = await chrome.tabs.get(tabId).catch(() => null);
     if (!tab || tab.status === "complete") return;
@@ -1375,6 +1401,7 @@ function pageLoaded(tabId) {
 const toolHandlers = {
   async release_tab(args) {
     await visualFeedback.release(args.tabId,args.__visualOwner);
+    await keepLoaded(args.tabId, false);
     return {content:[{type:'text',text:'AI work session released for this tab. The tab stays open.'}]};
   },
   async tabs_context_mcp(args) {
@@ -3293,6 +3320,16 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
         }
         sendResponse({ ok });
       })();
+      return true;
+    }
+    if (msg.type === 'panel_update_check') { checkUpdate().then(sendResponse); return true; }
+    if (msg.type === 'panel_update') {
+      // The local service fetches the new files, then the extension starts from them.
+      nativeRequest({ type: 'update' }, 120000).then(async () => {
+        await chrome.storage.local.set({ update_done: true });
+        sendResponse({ ok: true });
+        setTimeout(() => chrome.runtime.reload(), 300);
+      }, e => sendResponse({ ok: false, error: e.message }));
       return true;
     }
     if (msg.type === 'panel_close_session') {

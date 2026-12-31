@@ -216,5 +216,23 @@
  },
  "writes": {
   "message": "Writes to another AI"
+ },
+ "updateNew": {
+  "message": "Version $1 is out"
+ },
+ "updateNow": {
+  "message": "Update now"
+ },
+ "updating": {
+  "message": "Updating…"
+ },
+ "updateDone": {
+  "message": "Updated to $1. Restart your AI apps once."
+ },
+ "gotIt": {
+  "message": "OK"
+ },
+ "updateFailed": {
+  "message": "The update did not work: $1"
  }
 }

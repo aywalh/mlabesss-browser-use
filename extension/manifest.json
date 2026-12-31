@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAtVeMVbq09vSDfRf9ndZj1q6qc9aXQ6Mu594d6Ok1q4Semzs0aRcRRaLkC0skauJWbZrI5yMe+GPZx+DFzm3jF1dLa5YP5y48HfU8o9KB/eWtagKsFI1U4FsRdvcrtjuXj5WQ5RrLsZKoipQKUUVgIskenqnMtf5pdP03t/oRgOFORcqwO19Ipu1DYU0SlGcogkx7U3ElzNhX2WzgabaTRVSlU1zl5Yy8MxLWl7qWLO0X+cC+YSz7X4W7xV01F2WSL47LSVzOw7F0Cf4fxEPgI5Un0dsTdwGphiVM/Wvp2J0Xb07b6yR0vqw3WB4syQHuPdbq98ttFbQ8LIe4lY6gbwIDAQAB",
   "name": "mlabesss Browser Use",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "__MSG_description__",
   "minimum_chrome_version": "116",
   "permissions": [

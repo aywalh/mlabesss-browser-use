@@ -22,7 +22,8 @@ function nextLine(socket) {
 
 test('authenticated local bridge rejects other origins, invalid tokens and duplicate clients; forwards MCP and disconnects', { timeout: 15000 }, async () => {
   const pipe = process.platform === 'win32' ? `\\\\.\\pipe\\mlabesss-test-${process.pid}` : path.join(os.tmpdir(), `mlabesss-test-${process.pid}.sock`);
-  const broker = await startBroker({ port: 0, extensionId: id, token, pipe });
+  let updates = 0;
+  const broker = await startBroker({ port: 0, extensionId: id, token, pipe, update: async () => { if (++updates === 2) throw new Error('no network'); return 'done'; } });
   let ws;
   let client;
   try {
@@ -53,6 +54,12 @@ test('authenticated local bridge rejects other origins, invalid tokens and dupli
     const ready = once(ws, 'message');
     ws.send(JSON.stringify({ type: 'bridge_auth', token }));
     assert.equal(JSON.parse((await ready)[0]).type, 'bridge_ready');
+
+    for (const expected of [{ id: 'u1', ok: true, result: 'done' }, { id: 'u2', ok: false, error: 'no network' }]) {
+      const answer = once(ws, 'message');
+      ws.send(JSON.stringify({ type: 'update', id: expected.id }));
+      assert.deepEqual(JSON.parse((await answer)[0]), expected);
+    }
 
     const duplicate = connect(broker.port);
     await once(duplicate, 'open');

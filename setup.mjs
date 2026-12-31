@@ -2,6 +2,7 @@
 // PC, and adds the tools and the skill to Claude Code and Codex.
 //
 //   node setup.mjs               set up, or repair after moving the folder
+//   node setup.mjs --update      get the newest version (the side panel's button does this too)
 //   node setup.mjs --uninstall   take it out of Claude Code and Codex again
 import { spawnSync } from 'node:child_process';
 import { createHash, randomBytes } from 'node:crypto';
@@ -35,6 +36,17 @@ function linkSkill(home) {
   if (uninstall) return;
   mkdirSync(path.dirname(link), { recursive: true });
   symlinkSync(at('skill'), link, 'junction');
+}
+
+if (process.argv.includes('--update')) {
+  const fail = text => { console.error(text); process.exit(1); };
+  if (!existsSync(at('.git'))) fail('This folder was not made with git clone. Download the new version from GitHub instead.');
+  const lock = () => readFileSync(at('host', 'package-lock.json'), 'utf8'), before = lock();
+  const pull = spawnSync('git', ['-C', ROOT, 'pull', '--ff-only', '--quiet'], { encoding: 'utf8', windowsHide: true, env: { ...process.env, GIT_TERMINAL_PROMPT: '0' } });
+  if (pull.status !== 0) fail(`git pull: ${(pull.stderr || pull.error?.message || 'failed').trim()}`);
+  if (lock() !== before && run('npm', ['ci', '--prefix', at('host'), '--omit=dev', '--no-audit', '--no-fund']).status !== 0) fail('npm ci failed. Run: node setup.mjs');
+  console.log(`mlabesss Browser Use ${JSON.parse(readFileSync(at('extension', 'manifest.json'), 'utf8')).version}`);
+  process.exit(0);
 }
 
 if (+process.versions.node.split('.')[0] < 20) { console.error('Node.js 20 or newer is needed: https://nodejs.org'); process.exit(1); }

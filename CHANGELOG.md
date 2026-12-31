@@ -1,5 +1,11 @@
 # What's new
 
+## 1.1.0
+
+- Updates with one click: the side panel tells you when a new version is out and installs it.
+- Tabs an agent works in are no longer put to sleep by the browser or by tab sleepers.
+- Screenshots of background tabs no longer hang for 20 seconds.
+
 ## 1.0.0
 
 First release, built on [open-claude-in-chrome](https://github.com/noemica-io/open-claude-in-chrome).

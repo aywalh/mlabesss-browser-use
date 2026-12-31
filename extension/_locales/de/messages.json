@@ -216,5 +216,23 @@
  },
  "writes": {
   "message": "Schreibt einer anderen KI"
+ },
+ "updateNew": {
+  "message": "Version $1 ist da"
+ },
+ "updateNow": {
+  "message": "Jetzt aktualisieren"
+ },
+ "updating": {
+  "message": "Wird aktualisiert…"
+ },
+ "updateDone": {
+  "message": "Auf $1 aktualisiert. Starte deine KI-Apps einmal neu."
+ },
+ "gotIt": {
+  "message": "OK"
+ },
+ "updateFailed": {
+  "message": "Das Update hat nicht geklappt: $1"
  }
 }

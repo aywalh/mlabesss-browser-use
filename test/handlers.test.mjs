@@ -48,6 +48,7 @@ const human = (speed, seed) => { primedWith = { speed, seed }; humanSessionSeed 
 const src = [
   ...["tabs_create_mcp","set_tab_focus","get_config","set_config"].map(
     (m) => `const H_${m} = { ${extractMethod(m)} };`),
+  "const keepLoaded = async () => {};",
   extractFunction("tabReady"),
   extractFunction("effectiveConfig"),
   extractFunction("writeConfig")
@@ -85,8 +86,22 @@ ok(/front/.test(r2.content[0].text), `result mentions raising the window: "${r2.
 console.log("== a new tab is handed out once its empty page has loaded ==");
 {
   const states = ["unloaded", "loading", "complete"]; let asked = 0;
-  const tabReady = new Function("chrome", extractFunction("tabReady") + "; return tabReady;")({ tabs: { get: async () => ({ status: states[asked++] }) } });
+  const tabReady = new Function("chrome", "keepLoaded", extractFunction("tabReady") + "; return tabReady;")({ tabs: { get: async () => ({ status: states[asked++] }) } }, async () => {});
   await tabReady(1); ok(asked === 3, "waits for complete, then goes on at once");
+}
+
+console.log("== a screenshot that gets no frame wakes the tab and tries again ==");
+{
+  const run = async (results) => {
+    let woke = 0; const limits = [];
+    const capture = new Function("cdp", "wakeAgain", extractFunction("capture") + "; return capture;")(
+      async (_t, _m, _p, limit) => { limits.push(limit); const r = results.shift(); if (r instanceof Error) throw r; return r; }, async () => { woke++; });
+    return { out: await capture(1, {}).catch((e) => e.message), woke, limits };
+  };
+  const late = () => new Error("CDP Page.captureScreenshot timed out after 2000ms");
+  let r = await run([late(), { data: "x" }]); ok(r.out.data === "x" && r.woke === 1, "second try succeeds after waking");
+  r = await run([late(), late(), late()]); ok(/timed out/.test(r.out) && r.limits.length === 3, "gives up after three tries and says so");
+  r = await run([new Error("No tab")]); ok(r.out === "No tab" && r.woke === 0, "other errors are passed on at once");
 }
 
 console.log("== which tabs a session may use ==");

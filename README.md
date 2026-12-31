@@ -39,7 +39,7 @@ Start a new chat and say what you want:
 { "mcpServers": { "mlabesss-browser-use": { "command": "node", "args": ["/full/path/to/mlabesss-browser-use/host/launcher.js"] } } }
 ```
 
-**Update:** `git pull`, `node setup.mjs`, then press reload on the extension.
+**Update:** when a new version is out, the icon shows an arrow and the side panel has a button for it. One click is enough. By hand: `node setup.mjs --update`, then press reload on the extension.
 
 **Remove:** `node setup.mjs --uninstall`, then remove the extension.
 
@@ -56,7 +56,7 @@ Start a new chat and say what you want:
 - **Several agents at once.** Each gets a tab group, a pointer and a glow in its own colour. They don't get in each other's way, and you can let them help each other in the side panel.
 - **It stays in the background.** Your mouse, your keyboard and your current tab remain yours.
 - **Many steps in one go.** Agents can write a short script instead of clicking one by one, which saves time and tokens.
-- **It runs on your PC.** The extension talks to a local service with a key made for you. What your agent reads goes to your agent. The one exception is yours to switch on: with your own OpenAI key, the voice in a recorded task is turned into text there.
+- **It runs on your PC.** The extension talks to a local service with a key made for you. What your agent reads goes to your agent. The one exception is yours to switch on: with your own OpenAI key, the voice in a recorded task is turned into text there. Once a day the extension asks GitHub for the newest version number.
 
 <h3><picture><source media="(max-width: 600px)" srcset="docs/h-tools-small.png"><img src="docs/h-tools.png" width="838" alt="All tools"></picture></h3>
 
